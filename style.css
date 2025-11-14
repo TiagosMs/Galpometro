@@ -1,0 +1,284 @@
+
+/* --- Configurações Globais --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a2a23;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background-image: radial-gradient(rgba(48, 115, 84, 0.1) 1px, transparent 1px);
+    background-size: 15px 15px;
+    overflow: auto; /* MUDANÇA: Permite rolagem quando necessário */
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "main sidebar"
+        "footer footer";
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+/* --- Bloco Padrão (Card) --- */
+.card {
+    background-color: #1f3d30;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(116, 238, 171, 0.2);
+}
+
+/* --- 1. Header (Stats Superiores) --- */
+.header-stats {
+    grid-area: header;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+.stat-item {
+    background-color: #274c3a;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: left;
+}
+.stat-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #a0c2ad;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+}
+.stat-item h3 {
+    margin: 5px 0 0 0;
+    font-size: 1.5rem;
+    color: #74eeab;
+}
+.stat-item .emoji {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+/* --- 2. Painel Central (Galpômetro) --- */
+.main-panel {
+    grid-area: main;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.dial {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #274c3a 50%, #1f3d30 75%);
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(116, 238, 171, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+.dial-center {
+    width: 80px;
+    height: 80px;
+    background-color: #1a2a23;
+    border-radius: 50%;
+    border: 4px solid #74eeab;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #74eeab;
+    z-index: 2;
+}
+.dial-item {
+    position: absolute;
+    text-align: center;
+}
+.dial-item p { 
+    margin: 0; 
+    font-size: 0.8rem; 
+    color: #a0c2ad; 
+    text-transform: uppercase; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dial-item h3 { margin: 5px 0 0 0; font-size: 1.5rem; color: #74eeab; }
+
+#dial-coletado-mes { top: 40px; }
+#dial-triado-mes { right: 40px; top: 50%; transform: translateY(-50%); }
+#dial-coletado-dia { bottom: 40px; right: 80px; }
+#dial-triado-dia { bottom: 40px; left: 80px; }
+#dial-equipe { left: 40px; top: 50%; transform: translateY(-50%); }
+
+/* --- 3. Barras Laterais (Produção e Equipe) --- */
+.sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar h4 {
+    margin-top: 0;
+    color: #74eeab;
+    text-transform: uppercase;
+    border-bottom: 1px solid #274c3a;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+.sidebar h4 .emoji {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+/* Produção */
+.production-stats .stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    align-items: center;
+}
+.production-stats .stat-row span:first-child { 
+    color: #a0c2ad; 
+    display: flex;
+    align-items: center;
+}
+.production-stats .stat-row span:last-child { font-weight: bold; }
+
+/* Equipe */
+.team-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    text-align: center;
+}
+.team-item {
+    background-color: #274c3a;
+    padding: 12px;
+    border-radius: 8px;
+}
+.team-item p { 
+    margin: 5px 0 0 0;
+    font-size: 0.8rem; 
+    color: #a0c2ad; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.team-item h5 { margin: 0; font-size: 1.2rem; }
+.team-item .emoji {
+    margin-right: 5px;
+}
+
+/* --- 4. Botões Inferiores (Controles) --- */
+.footer-controls {
+    grid-area: footer;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px;
+}
+.control-button {
+    background-color: #274c3a;
+    border: 2px solid #274c3a;
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #74eeab;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.control-button:hover {
+    background-color: #3a6b54;
+    border-color: #74eeab;
+}
+.control-button.active {
+    background-color: #74eeab;
+    color: #1a2a23;
+    border-color: #74eeab;
+}
+.control-button span {
+    font-size: 0.8rem;
+    display: block;
+    color: #a0c2ad;
+}
+.control-button.active span {
+    color: #1f3d30;
+}
+
+/* --- Animação da Roleta Pop-up --- */
+.spinner-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    border-radius: 50%;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.spinner-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pie-spinner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(
+        #74eeab 0% 25%, 
+        #3a6b54 25% 50%, 
+        #274c3a 50% 75%, 
+        #a0c2ad 75% 100%
+    );
+    animation: spin 1s linear infinite;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.recycle-symbol {
+    font-size: 6rem;
+    color: #1a2a23;
+    z-index: 11;
+    animation: spin-counter 1s linear infinite; 
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-counter {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}

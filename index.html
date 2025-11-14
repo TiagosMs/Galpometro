@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Galpômetro Digital</title>
+</head>
+<body>
+    <div class="dashboard">
+
+        <header class="header-stats">
+             <div class="stat-item">
+                <p><span class="emoji">🏭</span>Produção</p>
+                <h3 id="header-coletado">29t</h3>
+            </div>
+            <div class="stat-item">
+                <p><span class="emoji">👥</span>Equipe</p>
+                <h3 id="header-equipe">15</h3>
+            </div>
+            <div class="stat-item">
+                <p><span class="emoji">🗑️</span>Triado/Mês</p>
+                <h3 id="header-triado">25t</h3>
+            </div>
+            <div class="stat-item">
+                <p><span class="emoji">🚚</span>Coletado/Mês</p>
+                <h3 id="header-coletado-mes">29t</h3>
+            </div>
+        </header>
+
+        <main class="main-panel card">
+            <div class="dial">
+                <div class="dial-center" id="dial-total-ton">25t</div>
+                
+                <div class="dial-item" id="dial-coletado-mes">
+                    <p><span class="emoji">🚚</span>Coletado/Mês</p>
+                    <h3 id="dial-val-coletado-mes">28.75t</h3>
+                </div>
+                <div class="dial-item" id="dial-triado-mes">
+                    <p><span class="emoji">🗑️</span>Triado/Mês</p>
+                    <h3 id="dial-val-triado-mes">25t</h3>
+                </div>
+                <div class="dial-item" id="dial-coletado-dia">
+                    <p><span class="emoji">☀️</span>Coletado/Dia</p>
+                    <h3 id="dial-val-coletado-dia">1.30t</h3>
+                </div>
+                <div class="dial-item" id="dial-triado-dia">
+                    <p><span class="emoji">🗓️</span>Triado/Dia</p>
+                    <h3 id="dial-val-triado-dia">1.15t</h3>
+                </div>
+                <div class="dial-item" id="dial-equipe">
+                    <p><span class="emoji">👨‍👩‍👧‍👦</span>Equipe</p>
+                    <h3 id="dial-val-equipe">15</h3>
+                </div>
+            </div>
+
+            <div class="spinner-overlay" id="spinnerOverlay">
+                <div class="pie-spinner">
+                    <span class="recycle-symbol">♻️</span>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="card production-stats">
+                <h4><span class="emoji">📈</span>Produção</h4>
+                <div class="stat-row">
+                    <span><span class="emoji">📦</span>Coletado/Mês</span>
+                    <span id="side-coletado-mes">28.75t</span>
+                </div>
+                <div class="stat-row">
+                    <span><span class="emoji">🧹</span>Triado/Mês</span>
+                    <span id="side-triado-mes">25t</span>
+                </div>
+                <div class="stat-row">
+                    <span><span class="emoji">🎯</span>Eficiência</span>
+                    <span id="side-eficiencia">87.0%</span>
+                </div>
+            </div>
+
+            <div class="card team-stats">
+                <h4><span class="emoji">🧑‍💼</span>Equipe</h4>
+                <div class="team-item">
+                    <h5 id="team-admin">1</h5>
+                    <p><span class="emoji">👨‍💻</span>Admin</p>
+                </div>
+                <div class="team-item">
+                    <h5 id="team-ajudantes">1</h5>
+                    <p><span class="emoji">🤝</span>Ajudantes</p>
+                </div>
+                <div class="team-item">
+                    <h5 id="team-motoristas">1</h5>
+                    <p><span class="emoji">👨‍🚚</span>Motoristas</p>
+                </div>
+                <div class="team-item">
+                    <h5 id="team-triadores">6</h5>
+                    <p><span class="emoji">👩‍🏭</span>Triadores</p>
+                </div>
+                
+                <div class="team-item">
+                    <h5 id="team-plastico">0</h5>
+                    <p><span class="emoji">🧴</span>Ret. Plástico</p>
+                </div>
+                <div class="team-item">
+                    <h5 id="team-metal">0</h5>
+                    <p><span class="emoji">🥫</span>Ret. Metal</p>
+                </div>
+                <div class="team-item">
+                    <h5 id="team-deslocadores">0</h5>
+                    <p><span class="emoji">🏃</span>Deslocadores</p>
+                </div>
+                <div class="team-item">
+                    <h5 id="team-prensistas">0</h5>
+                    <p><span class="emoji">🔩</span>Prensistas</p>
+                </div>
+                <div class="team-item" style="grid-column: 1 / -1; background-color: #2f5c47;">
+                    <h5 id="team-total">15</h5>
+                    <p><span class="emoji">🌟</span>TOTAL</p>
+                </div>
+            </div>
+            </aside>
+
+        <footer class="footer-controls">
+            <button class="control-button active" data-target="25">25 <span>TON</span></button>
+            <button class="control-button" data-target="50">50 <span>TON</span></button>
+            <button class="control-button" data-target="75">75 <span>TON</span></button>
+        </footer>
+
+    </div> <script src="main.js"></script>
+
+    </body>
+</html>
